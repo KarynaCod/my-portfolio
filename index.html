@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cheez Pizza</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="main.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Smooth scroll pro anchor odkazy
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute("href"));
+                    if (target) {
+                        target.scrollIntoView({ behavior: "smooth" });
+                    }
+                });
+            });
+
+            // FUNKCE PRO TLAČÍTKA "ORDER NOW"
+            document.querySelectorAll('.order-now').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+
+                    const card = button.closest('.pizza-card');
+                    const name = card.querySelector('h3').textContent.trim();
+                    const priceText = card.querySelector('.price').textContent.trim();
+                    const price = parseFloat(priceText.replace('$', ''));
+                    const img = card.querySelector('.pizza-img').getAttribute('src');
+
+                    const pizza = { name, price, img };
+
+                    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                    cart.push(pizza);
+                    localStorage.setItem('cart', JSON.stringify(cart));
+
+                    window.location.href = "cart.html";
+                });
+            });
+
+            // FUNKCE PRO IKONY KOŠÍKŮ
+            document.querySelectorAll(".cart-icon").forEach(icon => {
+                icon.addEventListener("click", function (e) {
+                    e.preventDefault();
+
+                    const card = icon.closest(".pizza-card");
+                    const name = card.querySelector('h3').textContent.trim();
+                    const priceText = card.querySelector('.price').textContent.trim();
+                    const price = parseFloat(priceText.replace('$', ''));
+                    const img = card.querySelector('.pizza-img').getAttribute('src');
+
+                    const pizza = { name, price, img };
+
+                    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                    cart.push(pizza);
+                    localStorage.setItem('cart', JSON.stringify(cart));
+
+                    window.location.href = "cart.html";
+                });
+            });
+
+            // Klik na hlavní ikonku košíku v navigaci
+            const mainCart = document.querySelector(".cart-icon1");
+            if (mainCart) {
+                mainCart.addEventListener("click", () => {
+                    window.location.href = "cart.html";
+                });
+            }
+        });
+    </script>
+    
+</head>
+
+<body>
+    <!-- Navigační lišta -->
+    <header class="navbar">
+        <div class="logo">
+            <img src="img/logo.png" alt="Pizza icon">
+        </div>
+    
+        <nav class="menu">
+            <ul>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#why">Why Cheez?</a></li>
+                <li><a href="#story">Our Story</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    
+        <!-- Košík -->
+        <div class="cart-icon1">
+            <a href="cart.html">
+                <img src="img/kosik.png" alt="Cart">
+            </a>
+        </div>
+    
+        <!-- Hamburger ikona pro mobil -->
+        <div class="hamburger" id="hamburger">
+            ☰
+        </div>
+    
+        <!-- Mobilní menu, které se zobrazí po kliknutí -->
+        <div class="mobile-menu" id="mobileMenu">
+            <ul>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#why">Why Cheez?</a></li>
+                <li><a href="#story">Our Story</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero sekce -->
+    <section class="hero" id="menu">
+        <img src="img/hlavni_pizza.png" alt="Pizza" class="hero-pizza">
+        <div class="hero-text">
+            <div class="hero-heading">
+                <h1>PIZZA!</h1>
+                <div class="pizza-line"></div>
+            </div>
+            <p class="subheadline">Cheese-Filled Magic</p>
+            <!-- <a href="cart.html" class="order-now">Order now</a> -->
+        </div>
+    </section>
+
+    <section class="pizza-section">
+        <div class="pizza-card">
+            <img src="img/vd.png" alt="Veggie Dream" class="pizza-img">
+            <div class="pizza-details">
+                <h3>Veggie Dream</h3>
+                <div class="stars">★★★★★</div>
+                <span class="price">$9.90</span>
+            <a href="cart.html" class="order-now">Order now</a>
+            </div>
+            <img src="img/bkosil.png" alt="Cart" class="cart-icon" onclick="location.href='cart.html'">
+        </div>
+
+        <div class="pizza-card">
+            <img src="img/Smoky Swirl.png" alt="Smoky Swirl" class="pizza-img">
+            <div class="pizza-details">
+                <h3>Smoky Swirl</h3>
+                <div class="stars">★★★★★</div>
+                <span class="price">$11.40</span>
+                <a href="cart.html" class="order-now">Order now</a>
+            </div>
+            <img src="img/bkosil.png" alt="Cart" class="cart-icon" onclick="location.href='cart.html'">
+        </div>
+
+        <div class="pizza-card">
+            <img src="img/Olive Garden.png" alt="Olive Garden" class="pizza-img">
+            <div class="pizza-details">
+                <h3>Olive Garden</h3>
+                <div class="stars">★★★★★</div>
+                <span class="price">$10.20</span>
+                <a href="cart.html" class="order-now">Order now</a>
+            </div>
+        <img src="img/bkosil.png" alt="Cart" class="cart-icon" onclick="location.href='cart.html'">
+        </div>
+
+        <div class="pizza-card">
+            <img src="img/Pepperoni Fire.png" alt="Pepperoni Fire" class="pizza-img">
+            <div class="pizza-details">
+                <h3>Pepperoni Fire</h3>
+                <div class="stars">★★★★★</div>
+                <span class="price">$9.50</span>
+                <a href="cart.html" class="order-now">Order now</a>
+            </div>
+            <img src="img/bkosil.png" alt="Cart" class="cart-icon" onclick="location.href='cart.html'">
+        </div>
+
+        <div class="pizza-card">
+            <img src="img/Mushroom Madness.png" alt="Mushroom Madness" class="pizza-img">
+            <div class="pizza-details">
+                <h3>Mushroom Madness</h3>
+                <div class="stars">★★★★★</div>
+                <span class="price">$10.70</span>
+            <a href="cart.html" class="order-now">Order now</a>
+            </div>
+        <img src="img/bkosil.png" alt="Cart" class="cart-icon" onclick="location.href='cart.html'">
+        </div>
+
+        <div class="pizza-card">
+            <img src="img/Meat Party.png" alt="Meat Party" class="pizza-img">
+            <div class="pizza-details">
+                <h3>Meat Party</h3>
+                <div class="stars">★★★★★</div>
+                <span class="price">$12.30</span>
+                <a href="cart.html" class="order-now">Order now</a>
+            </div>
+        <img src="img/bkosil.png" alt="Cart" class="cart-icon" onclick="location.href='cart.html'">
+        </div>
+
+        <div class="pizza-card">
+            <img src="img/Cheesy Onion Kiss.png" alt="Cheesy Onion Kiss" class="pizza-img">
+            <div class="pizza-details">
+                <h3>Cheesy Onion Kiss</h3>
+                <div class="stars">★★★★★</div>
+                <span class="price">$10.00</span>
+            <a href="cart.html" class="order-now">Order now</a>
+            </div>
+        <img src="img/bkosil.png" alt="Cart" class="cart-icon" onclick="location.href='cart.html'">
+        </div>
+
+        <div class="pizza-card">
+            <img src="img/Spicy Garden.png" alt="Spicy Garden" class="pizza-img">
+            <div class="pizza-details">
+                <h3>Spicy Garden</h3>
+                <div class="stars">★★★★★</div>
+                <span class="price">$11.10</span>
+            <a href="cart.html" class="order-now">Order now</a>
+        </div>
+        <img src="img/bkosil.png" alt="Cart" class="cart-icon" onclick="location.href='cart.html'">
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <h2>How it works</h2>
+        <div class="steps">
+            <div class="step">
+                <img src="img/step1.png" alt="Pick your pizza">
+                <h3>Pick your pizza</h3>
+                <p>Choose your favorite pizza from our delicious menu.</p>
+            </div>
+            <div class="step">
+                <img src="img/step2.png" alt="We cook it fresh">
+                <h3>We cook it fresh</h3>
+                <p>Our chefs prepare your order with fresh ingredients.</p>
+            </div>
+            <div class="step">
+                <img src="img/step3.png" alt="Delivered to your door">
+                <h3>Delivered to your door</h3>
+                <p>Hot and cheesy pizza delivered straight to you.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-cheez" id="why">
+        <div class="why-cheez-content">
+            <h2>Why Cheez?</h2>
+            <img src="img/hotovo3.png" alt="Why Cheez Section">
+            <p class="hashtag">#CheezMoments</p>
+        </div>
+    </section>
+
+    <section class="story-section" id="story">
+        <div class="story-content">
+            <div class="text-block">
+                <h2>Our Story</h2>
+                <h3>Born from cheese obsession.</h3>
+                <p>Cheez started in a small kitchen<br>
+                    with one passion – to craft<br>
+                    a pizza that hugs you back.</p>
+            </div>
+            <div class="image-block">
+                <img src="img/sef.png" alt="Chef making pizza">
+            </div>
+        </div>
+
+        <div class="love-club">
+            <div class="text-block">
+                <h2>Love Club</h2>
+                <ul>
+                    <li><strong>Get 1 free pizza for every 5 orders</strong></li>
+                    <li>Exclusive deals every week</li>
+                    <li>First access to new launches</li>
+                </ul>
+            </div>
+            <div class="image-block">
+                <img src="img/map.png" alt="Map">
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <h2>Contact</h2>
+        <p>Email us at <a href="mailto:order@cheezpizza.com">order@cheezpizza.com</a></p>
+    </section>
+</body>
+
+</html>
